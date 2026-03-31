@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sqlalchemy
+pillow
+Flask==2.3.3
+Flask-Cors==6.0.2
+python-multipart
+Flask-SQLAlchemy==3.1.1
+PyJWT==2.8.0
+torch
+torchvision
+opencv-python
+ultralytics
+numpy
+pydantic
+opencv-python-headless

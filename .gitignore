@@ -1,0 +1,16 @@
+# Node
+node_modules/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# AI models (optional - large files)
+*.pt
+
+# OS
+.DS_Store

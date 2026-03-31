@@ -1,0 +1,113 @@
+/* ================= DRAG BOUNDARY ================= */
+.helpbot-drag-boundary {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.helpbot-window {
+  pointer-events: auto;
+}
+
+/* ================= FLOATING BUTTON ================= */
+.helpbot-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 26px;
+  background: linear-gradient(135deg, #ff6a00, #fcca5e);
+  color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= CHAT WINDOW ================= */
+.helpbot-window {
+  width: 440px;
+  height: 460px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  background: rgba(20, 20, 40, 0.75);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= HEADER ================= */
+.helpbot-header {
+  padding: 12px 16px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #fff;
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1e475f, #7dafc5, #256d80, #79bfdd);
+}
+
+/* ================= BODY ================= */
+.helpbot-body {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================= MESSAGES ================= */
+.msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.msg.bot {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ================= INPUT ================= */
+.helpbot-input {
+  display: flex;
+  padding: 10px;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.34);
+  
+}
+
+.helpbot-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: none;
+  color: antiquewhite;
+
+}
+
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .helpbot-window {
+    width: calc(100vw - 24px);
+    height: 70vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .helpbot-window {
+    height: 75vh;
+  }
+}

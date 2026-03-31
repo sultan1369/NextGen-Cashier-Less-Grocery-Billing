@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= ROOT THEME ================= */
+:root {
+  --glass-bg-strong: rgba(255, 255, 255, 0.22);
+  --glass-bg-soft: rgba(255, 255, 255, 0.08);
+
+  --edge-white: rgba(255, 255, 255, 0.9);
+  --edge-soft: rgba(255, 255, 255, 0.5);
+
+  --glow-blue: rgba(99, 102, 241, 0.75);
+  --glow-pink: rgba(236, 72, 153, 0.75);
+}
+
+/* ================= BODY ================= */
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top left, #1e1b4b, transparent 45%),
+    radial-gradient(circle at bottom right, #831843, transparent 45%),
+    linear-gradient(180deg, #020617, #020617);
+  color: white;
+}
+
+/* ================= COMPONENT LAYER ================= */
+@layer components {
+
+/* ================================================= */
+/* ================ GLASS CORE ===================== */
+/* ================================================= */
+.glass {
+  background: linear-gradient(
+    135deg,
+    var(--glass-bg-strong),
+    var(--glass-bg-soft)
+  );
+
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-radius: 16px;
+
+  /* ❌ no full border */
+  border: none;
+
+  /* ✅ TOP (0°) + RIGHT (90°) sharp glass edges */
+  box-shadow:
+    inset 0 -1px 0 var(--edge-white),   /* TOP edge */
+    inset -1px 0 0 var(--edge-white);   /* RIGHT edge */
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Gradient edge highlight (TOP + RIGHT only) ===== */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background:
+    /* TOP EDGE (0°) */
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.286),
+      transparent 40%
+    ),
+    /* RIGHT EDGE (90°) */
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.251),
+      transparent 40%
+    );
+
+  opacity: 1;
+}
+
+/* ===== Light sweep reflection ===== */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    120deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.35),
+    transparent 58%
+  );
+  transform: rotate(25deg);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ================================================= */
+/* ================ MICRO 3D TILT ================== */
+/* ================================================= */
+.tilt {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tilt:hover {
+  transform: perspective(900px) rotateX(4deg) rotateY(-4deg) scale(1.03);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* ================================================= */
+/* ================= BUTTONS ======================= */
+/* ================================================= */
+.btn-primary,
+.btn-scan,
+.btn-scan1,
+.btn-danger,
+.btn-pay,
+.payment-btn {
+  @apply glass tilt px-4 py-2 rounded-xl font-semibold transition-all duration-300;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7cfc73, #2cf71d);
+  color: #000000;
+}
+
+.btn-scan1 {
+  background: linear-gradient(135deg, #000000, #a0a0a0);
+}
+
+.btn-scan1:focus {
+  background: linear-gradient(135deg, #ff0000, #ff8000);
+  transform: scale(0.96);
+}
+
+.btn-scan {
+  background: linear-gradient(135deg, #ff8c00, #ffa12e);
+  color: #000000;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.btn-pay {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  width: 50%;
+  margin: 16px auto;
+  font-size: 0.95rem;
+}
+
+.payment-btn {
+  background: rgba(255, 227, 166, 0.408);
+}
+
+.payment-btn:focus {
+  background: linear-gradient(135deg, #00ff2f, #d0ff00);
+  transform: scale(0.96);
+  color: #000000;
+}
+
+/* ================================================= */
+/* ================= INPUTS ======================== */
+/* ================================================= */
+input,
+textarea {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.28),
+    rgba(255,255,255,0.12)
+  );
+
+  backdrop-filter: blur(18px);
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: black;
+
+  box-shadow:
+    inset 0 -1px 0 var(--edge-white),
+    inset -1px 0 0 var(--edge-white);
+
+  transition: all 0.3s ease;
+}
+
+
+
+input:focus,
+textarea:focus {
+  box-shadow:
+    inset 0 -1px 0 white,
+    inset -1px 0 0 white,
+    0 0 20px var(--edge-white);
+  outline: none;
+}
+
+/* ================================================= */
+/* ================= CARDS ========================= */
+/* ================================================= */
+.card {
+  @apply glass tilt p-4 rounded-xl;
+}
+
+/* ================================================= */
+/* ================= STACK VIEW ==================== */
+/* ================================================= */
+.stack-card {
+  @apply glass tilt p-3 rounded-xl mb-3;
+}
+
+.stack-card:hover {
+  transform: translateX(8px) scale(1.02);
+}
+
+/* ================================================= */
+/* ================= TABLE ========================= */
+/* ================================================= */
+.glass-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.glass-table tr {
+  @apply glass tilt;
+}
+
+.glass-table td,
+.glass-table th {
+  padding: 14px;
+}
+
+/* ================================================= */
+/* ================= MODAL ========================= */
+/* ================================================= */
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 40;
+}
+
+.glass-modal {
+  @apply glass tilt;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 24px;
+  width: 90%;
+  max-width: 420px;
+  z-index: 50;
+}
+
+/* ================================================= */
+/* ================= TOAST ========================= */
+/* ================================================= */
+.toast {
+  @apply glass tilt fixed top-5 right-5 px-4 py-2 rounded-xl z-50;
+  animation: toast-in 0.35s ease forwards;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================= */
+/* ================= SKELETON ====================== */
+/* ================================================= */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.35),
+    rgba(255,255,255,0.12)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* ================================================= */
+/* ================= CAMERA ======================== */
+/* ================================================= */
+.camera {
+  @apply glass tilt w-80 h-60 rounded-xl;
+}
+
+/* ================================================= */
+/* ================= RIPPLE ======================== */
+/* ================================================= */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.65) 12%,
+    transparent 12.01%
+  );
+  background-size: 0 0;
+  opacity: 0;
+  transition: background-size 0.6s ease, opacity 1s ease;
+}
+
+.ripple:active::after {
+  background-size: 350% 350%;
+  opacity: 0.35;
+  transition: 0s;
+}
+
+} /* end @layer components */
