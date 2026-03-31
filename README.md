@@ -145,88 +145,86 @@ Tools & Integrations
 A-CASHIERLESS-GROCERY/
 │
 ├── backend/
-│ │
-│ ├── ai/ # 🤖 AI MODULE
-│ │ ├── datasets/
-│ │ │ └── fruits/
-│ │ ├── models/
-│ │ │ └── yolo_grocery.pt
-│ │ ├── classifier.py
-│ │ ├── train.py
-│ │ ├── dacnet_placeholder.py
-│ │
-│ ├── instance/ # 🗄 DATABASE FILES
-│ │ ├── grocery.db
-│ │ ├── store.db
-│ │
-│ ├── routes/ # 🔌 API ROUTES
-│ │ ├── admin.py
-│ │ ├── billing.py
-│ │ ├── items.py
-│ │ ├── sales.py
-│ │
-│ ├── **pycache**/
-│ ├── venv/
-│
-│ ├── database.py # DB connection
-│ ├── models.py # ALL models (items, customers, promos)
-│ ├── main.py # 🚀 ENTRY POINT
-│ ├── check_db.py # Debug script
-│
-│ ├── requirements.txt
-│
-│ ├── yolov5su.pt # ⚠️ MOVE → ai/models/
-│ ├── yolov8n.pt # ⚠️ MOVE → ai/models/
-│
+│   │
+│   ├── ai/                          # 🤖 AI MODULE
+│   │   ├── datasets/
+│   │   │   └── fruits/
+│   │   │
+│   │   ├── models/
+│   │   │   └── yolo_grocery.pt
+│   │   │
+│   │   ├── classifier.py
+│   │   ├── train.py
+│   │   └── dacnet_placeholder.py
+│   │
+│   ├── instance/                   # 🗄 DATABASE FILES
+│   │   ├── grocery.db
+│   │   └── store.db
+│   │
+│   ├── routes/                     # 🔌 API ROUTES
+│   │   ├── admin.py
+│   │   ├── billing.py
+│   │   ├── items.py
+│   │   └── sales.py
+│   │
+│   ├── __pycache__/
+│   ├── venv/
+│   │
+│   ├── database.py                 # DB connection
+│   ├── models.py                   # Models (items, customers, promos)
+│   ├── main.py                     # 🚀 Entry point
+│   ├── check_db.py                 # Debug script
+│   │
+│   ├── requirements.txt
+│   │
+│   ├── yolov5su.pt                 # ⚠️ Move → ai/models/
+│   └── yolov8n.pt                  # ⚠️ Move → ai/models/
 │
 ├── frontend/
-│ │
-│ ├── public/
-│ │
-│ ├── src/
-│ │ │
-│ │ ├── assets/ # images/icons
-│ │ │
-│ │ ├── components/ # ♻️ REUSABLE UI
-│ │ │ ├── AdminItemForm.jsx
-│ │ │ ├── AdminItemTable.jsx
-│ │ │ ├── CartStack.jsx
-│ │ │ ├── HelpBot.jsx
-│ │ │ ├── HelpBot.css
-│ │ │ ├── ItemCard.jsx
-│ │ │ ├── Navbar.jsx
-│ │ │ ├── Receipt.jsx
-│ │ │ ├── UPIModal.jsx
-│ │ │
-│ │ ├── pages/ # 📄 MAIN SCREENS
-│ │ │ ├── AdminDashboard.jsx
-│ │ │ ├── AdminLogin.jsx
-│ │ │ ├── Billing.jsx
-│ │ │
-│ │ ├── App.jsx
-│ │ ├── main.jsx
-│ │
-│ │ ├── styles/ # 🎨 STYLES (MOVE THESE HERE)
-│ │ │ ├── App.css
-│ │ │ ├── index.css
-│ │ │ ├── styles.css
-│ │
-│ ├── index.html
-│ ├── package.json
-│ ├── package-lock.json
-│ ├── vite.config.js
-│ ├── tailwind.config.js
-│ ├── postcss.config.js
-│ ├── eslint.config.js
+│   │
+│   ├── public/
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── assets/                 # Images / icons
+│   │   │
+│   │   ├── components/             # ♻️ Reusable UI
+│   │   │   ├── AdminItemForm.jsx
+│   │   │   ├── AdminItemTable.jsx
+│   │   │   ├── CartStack.jsx
+│   │   │   ├── HelpBot.jsx
+│   │   │   ├── HelpBot.css
+│   │   │   ├── ItemCard.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Receipt.jsx
+│   │   │   └── UPIModal.jsx
+│   │   │
+│   │   ├── pages/                  # 📄 Main Screens
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── AdminLogin.jsx
+│   │   │   └── Billing.jsx
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   │   ├── styles/                 # 🎨 Styles
+│   │   │   ├── App.css
+│   │   │   ├── index.css
+│   │   │   └── styles.css
+│   │
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── eslint.config.js
 │
-│ ├── node_modules/
-│
-│ ├── README.md
-│
+│   ├── node_modules/
+│   └── README.md
 │
 ├── .gitignore
-├── README.md # MAIN PROJECT README
-
+└── README.md                      # Main project README
 ---
 
 ## ⚙️ Installation & Setup
